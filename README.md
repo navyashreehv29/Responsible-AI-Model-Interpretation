@@ -1,68 +1,20 @@
-# CIFAR-10 Image Classification with MobileNetV2
+# Deep Learning — Image or Text Project
 
-This project demonstrates training a MobileNetV2 model for image classification on the CIFAR-10 dataset. It includes a Jupyter Notebook for training and a Python script for inference.
+## Project Overview
+This project showcases the development and analysis of machine learning models for customer churn prediction using tabular data. Although the current implementation employs classical models like Random Forests, the architecture and techniques are adaptable for deep learning models in image or text domains.
 
-## Folder Structure
-
-```
-.
-├── cifar10_mobilenetv2.keras
-├── inference.py
-├── OIP.jpg
-├── requirements.txt
-├── train.ipynb
-├── training_curves.png
-└── venv/
-```
-
-- `cifar10_mobilenetv2.keras`: The trained Keras model.
-- `inference.py`: Script to run inference on a single image.
-- `OIP.jpg`: An example image for inference.
-- `requirements.txt`: Python dependencies.
-- `train.ipynb`: Jupyter Notebook for training the model.
-- `training_curves.png`: Plot of training and validation accuracy and loss.
+## Features
+- Data preprocessing and feature engineering for tabular datasets.
+- Model training with RandomForestClassifier (can be replaced with deep learning models like CNNs or RNNs).
+- Explainability:
+  - SHAP for global feature impact analysis.
+  - LIME for local interpretability.
+- Bias detection across sensitive attributes (`gender`, `SeniorCitizen`).
+- Bias mitigation using techniques like SMOTE.
+- Visualizations of feature importance, bias metrics, and fairness improvements.
 
 ## Environment Setup
-
-1.  **Create a virtual environment:**
-
-    ```bash
-    python -m venv venv
-    ```
-
-2.  **Activate the virtual environment:**
-
-    -   **Windows:**
-        ```bash
-        .\venv\Scripts\activate
-        ```
-    -   **macOS/Linux:**
-        ```bash
-        source venv/bin/activate
-        ```
-
-3.  **Install the required dependencies:**
-
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-## Running the code
-
-### Training
-
-1.  **Start Jupyter Notebook:**
-
-    ```bash
-    jupyter notebook
-    ```
-
-2.  Open and run the `train.ipynb` notebook.
-
-### Inference
-
-To run inference on an image, use the `inference.py` script:
-
+1. Install Python 3.8+.
+2. Install dependencies:
 ```bash
-python inference.py --image_path OIP.jpg
-```
+pip install -r requirements.txt
