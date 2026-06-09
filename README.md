@@ -1,91 +1,68 @@
-# Responsible-AI-Model-Interpretation
-This project emphasizes the importance of understanding and ensuring fairness, transparency, and accountability in machine learning models. Using interpretability techniques like SHAP and LIME, along with bias detection, we assess how our customer churn prediction model behaves across different sensitive groups (e.g., gender, age).  
-Overview
-The goal of this project is to analyze a customer churn prediction model built with a RandomForestClassifier trained on Telco customer data. We focus on interpretability and fairness to ensure the model’s decisions are transparent and equitable across sensitive demographic groups.
+# CIFAR-10 Image Classification with MobileNetV2
 
-Dataset
+This project demonstrates training a MobileNetV2 model for image classification on the CIFAR-10 dataset. It includes a Jupyter Notebook for training and a Python script for inference.
 
-Customer Churn Data: customer_churn_data.csvContains Telco customer information, including features like tenure, monthly charges, contract type, and sensitive attributes such as gender and senior citizen status.
+## Folder Structure
 
+```
+.
+├── cifar10_mobilenetv2.keras
+├── inference.py
+├── OIP.jpg
+├── requirements.txt
+├── train.ipynb
+├── training_curves.png
+└── venv/
+```
 
-Model & Analysis
+- `cifar10_mobilenetv2.keras`: The trained Keras model.
+- `inference.py`: Script to run inference on a single image.
+- `OIP.jpg`: An example image for inference.
+- `requirements.txt`: Python dependencies.
+- `train.ipynb`: Jupyter Notebook for training the model.
+- `training_curves.png`: Plot of training and validation accuracy and loss.
 
-The model predicts customer churn (Yes/No) based on various features.
-Feature importance is assessed to identify key drivers.
-Global explainability is performed with SHAP to understand feature impacts across the dataset.
-Local explanations are provided with LIME to interpret individual predictions.
-Bias detection measures disparities in false positive rates, true positive rates, and prediction rates across sensitive groups (gender, SeniorCitizen).
+## Environment Setup
 
+1.  **Create a virtual environment:**
 
-Fairness & Bias Mitigation
+    ```bash
+    python -m venv venv
+    ```
 
-Initial bias analysis reveals disparities in error rates and prediction metrics between groups.
-Mitigation strategies such as SMOTE oversampling are applied to reduce bias.
-Post-mitigation analysis shows improved fairness metrics while maintaining overall model performance.
+2.  **Activate the virtual environment:**
 
+    -   **Windows:**
+        ```bash
+        .\venv\Scripts\activate
+        ```
+    -   **macOS/Linux:**
+        ```bash
+        source venv/bin/activate
+        ```
 
-Interpretability Techniques
+3.  **Install the required dependencies:**
 
-SHAP (SHapley Additive exPlanations): Provides global feature impact summaries and local explanations.
-LIME (Local Interpretable Model-agnostic Explanations): Offers local interpretability for individual predictions.
+    ```bash
+    pip install -r requirements.txt
+    ```
 
+## Running the code
 
-Environment Setup
-Ensure Python 3.8+ is installed. Then, install dependencies:
+### Training
 
-          
-            
-            
-          
-          pip install -r requirements.txt
-      Running the Analysis
+1.  **Start Jupyter Notebook:**
 
-Open the Jupyter notebook task3.ipynb.
-Run all cells sequentially:
-Data loading and preprocessing.
-Model training.
-Feature importance visualization.
-SHAP global and local explanations.
-LIME local explanation.
-Bias detection and metrics.
-Bias mitigation with SMOTE.
-Post-mitigation evaluation and reporting.
+    ```bash
+    jupyter notebook
+    ```
 
+2.  Open and run the `train.ipynb` notebook.
 
+### Inference
 
+To run inference on an image, use the `inference.py` script:
 
-Dependencies
-The project dependencies are listed in the requirements.txt file:
-
-          
-            
-            
-          
-          fastapi
-uvicorn
-pandas
-scikit-learn
-pickle-mixin
-      Install with:
-
-          
-            
-            
-          
-          pip install -r requirements.txt
-      
-Screenshots & Visualizations
-
-Existing model outputs and interpretability plots are included as screenshot 1.png and screenshot 2.png.
-Re-run the notebook to generate updated plots based on current data and models.
-
-
-Additional Notes
-
-Ensure all links are accessible for dataset and notebook references.
-Regularly monitor model fairness metrics in production.
-Conduct periodic audits with SHAP and LIME for high-risk predictions.
-
-
-Conclusion
-This project demonstrates a responsible approach to deploying machine learning models by integrating interpretability and fairness assessments. It highlights the importance of transparency and bias mitigation in building trustworthy AI systems.
+```bash
+python inference.py --image_path OIP.jpg
+```
